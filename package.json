@@ -1,0 +1,70 @@
+{
+  "name": "bb-plugin-terminal-plus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plugin for the bb agentic IDE: terminal tabs in a thread's side panel, split into panes iTerm2-style.",
+  "keywords": [
+    "bb-plugin",
+    "panes",
+    "shell",
+    "split",
+    "terminal",
+    "xterm"
+  ],
+  "homepage": "https://github.com/IlyaSemenov/bb-plugin-terminal-plus#readme",
+  "bugs": "https://github.com/IlyaSemenov/bb-plugin-terminal-plus/issues",
+  "license": "MIT",
+  "author": "Ilya Semenov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IlyaSemenov/bb-plugin-terminal-plus.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "bb plugin build",
+    "dev": "bb plugin dev",
+    "lint": "oxlint --fix && oxfmt",
+    "lint:check": "oxlint && oxfmt --check",
+    "prepare": "lefthook install",
+    "test": "vitest run",
+    "types": "tsc"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/addon-webgl": "0.19.0",
+    "@xterm/xterm": "6.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.216",
+    "@ilyasemenov/oxc-config": "^0.1.3",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "hono": "^4.13.23",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "bb": ">=0.51",
+    "bbPluginSdk": ">=0.6.216"
+  },
+  "bb": {
+    "name": "Terminal+",
+    "description": "Open terminal tabs beside your agent's thread and split each into panes.",
+    "branding": {
+      "icon": "Terminal"
+    },
+    "server": "./src/server/entry.ts",
+    "app": "./src/app/entry.tsx"
+  },
+  "bbMarketplace": {
+    "category": "command-line",
+    "screenshots": [
+      "./screenshots/light.png",
+      "./screenshots/dark.png"
+    ]
+  }
+}
