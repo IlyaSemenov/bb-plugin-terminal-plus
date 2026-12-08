@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-terminal-plus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Plugin for the bb agentic IDE: terminal tabs in a thread's side panel, split into panes iTerm2-style.",
   "keywords": [
