@@ -322,6 +322,8 @@ export function createTabs({
         for (const tabId of await store.listIds()) pendingCloses.add(tabId)
         restoredCloses = true
       }
+      // A copy, as closes that windows report while the loop waits add tabs to the set and remove them.
+      // oxlint-disable-next-line unicorn/no-useless-spread
       for (const tabId of [...pendingCloses]) {
         try {
           await closeTab({ tabId, pendingOnly: true })
