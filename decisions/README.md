@@ -11,6 +11,7 @@
 
 ## Terminal
 
+- [Copying a pane's selection when the user finishes selecting text](terminal/copy-on-select.md): at the release of the primary button that the user pressed in the pane and at ⌘A, rather than at xterm's selection event alone, which skips a repeated selection and reports the word of a right click.
 - [Ending a shell whose host is disconnected](terminal/disconnected-host.md): leaving it recorded and trying again once the host is back, rather than a close that bb would only mark as done.
 - [Starting shells in the thread's workspace](terminal/environment-scope.md): the environment's scope, rather than the thread's, which bb lists as native tabs, or the focused shell's directory.
 - [Drawing a pane with WebGL](terminal/renderer.md): xterm's WebGL renderer, as in bb's own terminal, rather than the DOM renderer, which draws text wider.

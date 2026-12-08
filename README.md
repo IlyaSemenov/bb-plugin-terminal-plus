@@ -41,6 +41,11 @@ A new pane starts in the thread's workspace, not in the directory of the pane yo
 
 The line between two panes snaps to the middle as you drag it; double-click it to split the space evenly.
 
+### Copy on select
+
+Selecting text in a terminal copies it to the clipboard.
+To turn this off, clear **Copy on select** in the settings of Terminal+ under Settings → Installed plugins.
+
 ## Acknowledgements
 
 The terminal's connection to bb and its theme are adapted from the Terminals plugin of [gpambrozio/bb-plugins](https://github.com/gpambrozio/bb-plugins/tree/f3a97ba1edfe99d1959fb14abcafe8d4cc418946/terminals), under the MIT license.

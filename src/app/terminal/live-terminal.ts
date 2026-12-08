@@ -2,13 +2,16 @@
 
 import "@xterm/xterm/css/xterm.css"
 
+import { experimental_copyToClipboard } from "@get-bb/plugin-sdk/app"
 import { FitAddon } from "@xterm/addon-fit"
 import { WebglAddon } from "@xterm/addon-webgl"
 import { Terminal } from "@xterm/xterm"
 
 import { MAX_COLS, MAX_ROWS } from "../../contracts/terminal-size"
+import { isXtermMac } from "../platform"
 
 import { type ConnectionState, TerminalConnection } from "./connection"
+import { watchCopyOnSelect } from "./copy-on-select"
 import { writeGapNotice } from "./gap-notice"
 import { takeNewTerminal } from "./new-terminals"
 import { FONT_SIZE, readFontFamily, readTheme } from "./theme"
@@ -46,6 +49,14 @@ function clampSize(cols: number, rows: number) {
     cols: Math.max(2, Math.min(MAX_COLS, Math.floor(cols))),
     rows: Math.max(1, Math.min(MAX_ROWS, Math.floor(rows))),
   }
+}
+
+/** Whether selecting text in a terminal copies it, as the plugin's settings tell. */
+let copyOnSelect = false
+
+/** Sets whether selecting text in a terminal copies it. */
+export function setCopyOnSelect(enabled: boolean) {
+  copyOnSelect = enabled
 }
 
 function createLiveTerminal(
@@ -91,6 +102,19 @@ function createLiveTerminal(
       state = next
       for (const listener of stateListeners) listener()
       if (back) self.fit()
+    },
+  })
+  const unwatchCopyOnSelect = watchCopyOnSelect({
+    element,
+    window,
+    terminal: term,
+    isMac: isXtermMac,
+    isEnabled: () => copyOnSelect,
+    copy(text) {
+      // bb's clipboard writes through the native one in bb Desktop, which needs no focus or secure origin.
+      void experimental_copyToClipboard({ text }).then(copied => {
+        if (!copied) console.warn(`terminal: could not copy the selection of ${terminalId}`)
+      })
     },
   })
   term.onData(data => connection.sendInput(data))
@@ -187,6 +211,7 @@ function createLiveTerminal(
     },
     dispose() {
       wantedSize = null
+      unwatchCopyOnSelect()
       stateListeners.clear()
       focusListeners.clear()
       connection.dispose()

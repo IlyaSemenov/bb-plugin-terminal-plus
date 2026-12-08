@@ -3,10 +3,9 @@
 import { experimental_matchesShortcutKey } from "@get-bb/plugin-sdk/app"
 
 import type { PaneSplit } from "../../contracts/layout"
+import { isMac } from "../platform"
 
 import type { Direction } from "./neighbor"
-
-const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform)
 
 /** A pane command that a key in a terminal triggers. */
 export type PaneCommand =

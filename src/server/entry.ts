@@ -1,8 +1,9 @@
-// The bb server entry of Terminal+: owns each terminal tab's layout and shells, and ends the shells of closed panes and tabs.
+// The bb server entry of Terminal+: defines its settings, owns each terminal tab's layout and shells, and ends the shells of closed panes and tabs.
 
 import type { BbPluginApi } from "@get-bb/plugin-sdk"
 
 import { serverContract } from "../contracts/server"
+import { settingDescriptors } from "../contracts/settings"
 
 import type { ShellsBackend } from "./shell/backend"
 import { createShellEnding } from "./shell/ending"
@@ -14,6 +15,7 @@ import { createTabs } from "./tab/tabs"
 
 /** The bb server factory of Terminal+. */
 export default function plugin(bb: BbPluginApi) {
+  bb.settings.define(settingDescriptors)
   const records = createShellRecords(bb.storage.kv, Date.now)
   // The SDK is read on each call rather than here: bb may bind it only after this factory returns.
   const terminals: ShellsBackend = {
