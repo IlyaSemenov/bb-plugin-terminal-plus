@@ -156,7 +156,8 @@ function Pane({ terminalId, context }: { terminalId: string; context: PaneContex
 
   return (
     <div className="relative flex min-h-0 min-w-0 flex-1">
-      <div ref={host} className="min-h-0 min-w-0 flex-1 overflow-hidden p-2" />
+      {/* `bg-sidebar` is the terminal's background, which `readTheme` gives xterm too, as bb's own terminal does; the panel's background differs from it in some themes. */}
+      <div ref={host} className="min-h-0 min-w-0 flex-1 overflow-hidden bg-sidebar p-2" />
       {/* bb's scrim over the panes of a split that do not have the focus. */}
       <div
         aria-hidden
