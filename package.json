@@ -52,7 +52,7 @@
     "bbPluginSdk": ">=0.6.216"
   },
   "bb": {
-    "name": "Terminal+",
+    "name": "Terminal Plus",
     "description": "Open terminal tabs beside your agent's thread and split each into panes.",
     "branding": {
       "icon": "Terminal"

@@ -1,4 +1,4 @@
-// The bb server entry of Terminal+: defines its settings, owns each terminal tab's layout and shells, and ends the shells of closed panes and tabs.
+// The bb server entry of Terminal Plus: defines its settings, owns each terminal tab's layout and shells, and ends the shells of closed panes and tabs.
 
 import type { BbPluginApi } from "@get-bb/plugin-sdk"
 
@@ -13,7 +13,7 @@ import { isTabListed } from "./tab/panel"
 import { createTabStore } from "./tab/store"
 import { createTabs } from "./tab/tabs"
 
-/** The bb server factory of Terminal+. */
+/** The bb server factory of Terminal Plus. */
 export default function plugin(bb: BbPluginApi) {
   bb.settings.define(settingDescriptors)
   const records = createShellRecords(bb.storage.kv, Date.now)

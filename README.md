@@ -1,9 +1,9 @@
-# Terminal+ for bb
+# Terminal Plus for bb
 
-Terminal+ is a split terminal plugin for [bb](https://getbb.app), an agentic IDE for running coding agents.
+Terminal Plus is a split terminal plugin for [bb](https://getbb.app), an agentic IDE for running coding agents.
 Open terminal tabs in a thread's side panel and split each into panes iTerm2-style.
 
-![A Terminal+ tab in a thread's side panel, split into three panes](screenshots/light.png)
+![A Terminal Plus tab in a thread's side panel, split into three panes](screenshots/light.png)
 
 ## Install
 
@@ -11,11 +11,11 @@ Open terminal tabs in a thread's side panel and split each into panes iTerm2-sty
 bb plugin install terminal-plus
 ```
 
-Terminal+ requires bb 0.51 or newer.
+Terminal Plus requires bb 0.51 or newer.
 
 ## Usage
 
-Choose **Terminal+** in the menu of new tabs of a thread's side panel to open a terminal tab.
+Choose **Terminal Plus** in the menu of new tabs of a thread's side panel to open a terminal tab.
 Or use the commands of the command palette:
 
 - **Toggle terminal** shows the terminal tab you used last, or opens one when the thread has none.
@@ -26,7 +26,7 @@ Their default shortcuts are <kbd>Ctrl+&#96;</kbd> and <kbd>Ctrl+Shift+&#96;</kbd
 
 On macOS, <kbd>⌘T</kbd> and <kbd>⌘⇧T</kbd> are quicker to reach, and we recommend them.
 They are not the defaults because bb gives them to its New panel tab and Reopen closed panel tab, and bb leaves a plugin's default unbound when it conflicts with another shortcut.
-To use them, first rebind or clear those two commands in Settings → Keyboard, then bind "Terminal+: Toggle terminal" to <kbd>⌘T</kbd> and "Terminal+: New terminal" to <kbd>⌘⇧T</kbd>.
+To use them, first rebind or clear those two commands in Settings → Keyboard, then bind "Terminal Plus: Toggle terminal" to <kbd>⌘T</kbd> and "Terminal Plus: New terminal" to <kbd>⌘⇧T</kbd>.
 
 ### Panes
 
@@ -44,7 +44,7 @@ The line between two panes snaps to the middle as you drag it; double-click it t
 ### Copy on select
 
 Selecting text in a terminal copies it to the clipboard.
-To turn this off, clear **Copy on select** in the settings of Terminal+ under Settings → Installed plugins.
+To turn this off, clear **Copy on select** in the settings of Terminal Plus under Settings → Installed plugins.
 
 ## Acknowledgements
 

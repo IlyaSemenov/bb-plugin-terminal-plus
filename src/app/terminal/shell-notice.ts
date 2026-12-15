@@ -5,7 +5,7 @@ export function reportDelayedShells(terminalIds: string[]) {
   if (terminalIds.length === 0) return
   const shells = `${terminalIds.length > 1 ? "shells" : "shell"} ${terminalIds.join(", ")}`
   experimental_showErrorToast({
-    error: new Error("Terminal+ will retry automatically."),
+    error: new Error("Terminal Plus will retry automatically."),
     fallbackMessage: `Could not confirm that ${shells} exited`,
   })
 }

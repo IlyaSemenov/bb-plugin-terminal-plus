@@ -6,7 +6,7 @@
 - Start each section from what users want to achieve, such as running a dev server beside an agent's thread, rather than from a description of the plugin or its concepts.
   Name only a task that users really have; when none fits, state plainly what the plugin does instead of inventing a task for a "To …" opening.
   Open with a short statement of the common case, and put details, alternatives, and edge cases after it.
-- Open `README.md` and the `description` of `package.json`, which the GitHub repository's About repeats, with what Terminal+ is, a plugin for bb, for readers who do not know bb; `PLUGIN_OVERVIEW.md` and `bb.description`, read inside bb, start from the task.
+- Open `README.md` and the `description` of `package.json`, which the GitHub repository's About repeats, with what Terminal Plus is, a plugin for bb, for readers who do not know bb; `PLUGIN_OVERVIEW.md` and `bb.description`, read inside bb, start from the task.
 - Other things being equal, write the happy path as an instruction of what to do, such as "Press ⌘D to split the pane", rather than as a description of the plugin.
   This is a preference, not a rule: keep a description wherever it reads more clearly.
 - Mention an edge case only when users must act differently because of it.

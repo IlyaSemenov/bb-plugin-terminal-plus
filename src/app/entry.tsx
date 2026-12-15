@@ -1,4 +1,4 @@
-// The bb frontend entry of Terminal+: registers the terminal tab of threads, the commands that open and toggle it, and what lives as long as the window: its terminals and its delivery of closed tabs.
+// The bb frontend entry of Terminal Plus: registers the terminal tab of threads, the commands that open and toggle it, and what lives as long as the window: its terminals and its delivery of closed tabs.
 
 import { definePluginApp } from "@get-bb/plugin-sdk/app"
 
@@ -11,7 +11,7 @@ import { TerminalsLifetime } from "./terminal/lifetime"
 export default definePluginApp(app => {
   app.slots.experimental_tab({
     ...terminalTabRef,
-    title: "Terminal+",
+    title: "Terminal Plus",
     icon: "Terminal",
     layout: "flush",
     component: ThreadTerminalTab,
