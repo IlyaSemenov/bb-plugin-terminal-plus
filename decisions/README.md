@@ -16,6 +16,7 @@
 - [Ending a shell whose host is disconnected](terminal/disconnected-host.md): leaving it recorded and trying again once the host is back, rather than a close that bb would only mark as done.
 - [Starting shells in the thread's workspace](terminal/environment-scope.md): the environment's scope, rather than the thread's, which bb lists as native tabs, or the focused shell's directory.
 - [Drawing a pane with WebGL](terminal/renderer.md): xterm's WebGL renderer, as in bb's own terminal, rather than the DOM renderer, which draws text wider.
+- [Slimming a pane's scrollbar](terminal/scrollbar.md): a thumb drawn like the thin native scrollbars in the rest of bb, in the 14px strip that xterm keeps, rather than 8px wide or a narrower strip through xterm's overview ruler.
 - [Streaming a pane through bb's terminal socket](terminal/socket-transport.md): the socket of bb's own terminal view, rather than polling the SDK or a terminal of the plugin's own.
 
 ## Writing a decision

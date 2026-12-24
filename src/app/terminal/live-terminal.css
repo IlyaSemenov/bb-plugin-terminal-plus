@@ -1,0 +1,13 @@
+/* xterm's scrollbar drawn like the thin native one that macOS shows in the rest of bb: a rounded thumb 6px wide, 2px from the edges of the 14px strip that xterm keeps for it. */
+
+/* The class of the pane's element keeps bb's own terminal, which has xterm's classes too, as it is. */
+.terminal-plus-view .xterm .xterm-scrollable-element > .scrollbar.vertical > .slider {
+  box-sizing: border-box;
+  /* A transparent border rather than a narrower thumb, so that the pointer grabs it across the whole strip. */
+  border: solid transparent;
+  border-width: 2px 2px 2px 6px;
+  /* The border's width plus 3px on each side, which rounds the visible part by 3px. */
+  border-radius: 9px 5px 5px 9px / 5px;
+  /* The `background` that xterm sets for each state of the thumb resets the clip, but with a less specific selector. */
+  background-clip: padding-box;
+}

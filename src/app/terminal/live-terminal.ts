@@ -1,6 +1,7 @@
 // Every pane's xterm instance, kept for the life of the window rather than of the panel, so that hiding the panel or switching threads keeps scrollback and the socket.
 
 import "@xterm/xterm/css/xterm.css"
+import "./live-terminal.css"
 
 import { experimental_copyToClipboard } from "@get-bb/plugin-sdk/app"
 import { FitAddon } from "@xterm/addon-fit"
@@ -65,6 +66,7 @@ function createLiveTerminal(
   typeAhead: boolean,
 ): LiveTerminal {
   const element = document.createElement("div")
+  element.className = "terminal-plus-view"
   element.style.width = "100%"
   element.style.height = "100%"
   const term = new Terminal({

@@ -104,9 +104,10 @@ function Split({
           aria-hidden
           className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-muted-foreground/60 opacity-50 transition-opacity group-hover/divider:opacity-100 group-data-[dragging]/divider:opacity-100 ${row ? "h-6 max-h-full w-[3px]" : "h-[3px] w-6 max-w-full"}`}
         />
+        {/* Between columns, the area lies in the padding of the pane on the right, so as not to cover the scrollbar of the one on the left. */}
         <div
           aria-hidden
-          className={`absolute z-10 touch-none bg-transparent ${row ? "top-0 -left-1.5 h-full w-3 cursor-col-resize" : "-top-1.5 left-0 h-3 w-full cursor-row-resize"}`}
+          className={`absolute z-10 touch-none bg-transparent ${row ? "top-0 -left-0.5 h-full w-3 cursor-col-resize" : "-top-1.5 left-0 h-3 w-full cursor-row-resize"}`}
         />
       </div>
       <div className="flex min-h-0 min-w-0" style={{ flex: `${1 - node.ratio} 1 0` }}>
