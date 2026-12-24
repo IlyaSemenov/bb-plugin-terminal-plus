@@ -3,6 +3,7 @@
 ## Split
 
 - [Handling the pane keys in the terminal](split/pane-keys.md): the focused pane's key handler, with iTerm2's keys on macOS and Terminator's elsewhere, rather than bb commands.
+- [Showing the panes and the focused one](split/pane-focus.md): bb's thin divider with a grip and a thin accent bar in the pane that has the keyboard, rather than dimmed panes, a wide divider, a gray bar without the keyboard, an outline, or title bars.
 
 ## Tab
 

@@ -39,7 +39,7 @@ Split a tab into panes and move between them with the keys of the focused pane:
 
 A new pane starts in the thread's workspace, not in the directory of the pane you split: bb does not yet tell a plugin which directory a shell has changed to.
 
-The line between two panes snaps to the middle as you drag it; double-click it to split the space evenly.
+The divider between two panes snaps to the middle as you drag it; double-click it to split the space evenly.
 
 ### Copy on select
 

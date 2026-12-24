@@ -18,8 +18,7 @@ import type { SplitPath } from "./tree"
 
 /** What every pane of a tab shares. */
 export interface PaneContext {
-  focusedTerminalId: string
-  /** Whether there is more than one pane, when the others are dimmed. */
+  /** Whether there is more than one pane, when the focused one is marked. */
   multiple: boolean
   paneElements: Map<string, HTMLElement>
   onFocus(terminalId: string): void
@@ -96,10 +95,15 @@ function Split({
       <div
         role="separator"
         aria-orientation={row ? "vertical" : "horizontal"}
-        className={`relative z-[25] shrink-0 bg-border-seam transition-colors hover:bg-ring/40 data-[dragging]:bg-ring/40 ${row ? "w-px cursor-col-resize" : "h-px cursor-row-resize"}`}
+        className={`group/divider relative z-[25] shrink-0 bg-border-seam transition-colors hover:bg-ring/40 data-[dragging]:bg-ring/40 ${row ? "w-px cursor-col-resize" : "h-px cursor-row-resize"}`}
         onPointerDown={onPointerDown}
         onDoubleClick={() => context.onRatio(path, 0.5, true)}
       >
+        {/* The grip, which tells the divider from a rule that a program printed. */}
+        <div
+          aria-hidden
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-muted-foreground/60 opacity-50 transition-opacity group-hover/divider:opacity-100 group-data-[dragging]/divider:opacity-100 ${row ? "h-6 max-h-full w-[3px]" : "h-[3px] w-6 max-w-full"}`}
+        />
         <div
           aria-hidden
           className={`absolute z-10 touch-none bg-transparent ${row ? "top-0 -left-1.5 h-full w-3 cursor-col-resize" : "-top-1.5 left-0 h-3 w-full cursor-row-resize"}`}
@@ -116,7 +120,6 @@ function Pane({ terminalId, context }: { terminalId: string; context: PaneContex
   const sdk = useSdk()
   const host = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<LiveTerminal["state"]>("connecting")
-  const focused = context.focusedTerminalId === terminalId
   const contextRef = useRef(context)
   contextRef.current = context
 
@@ -158,12 +161,18 @@ function Pane({ terminalId, context }: { terminalId: string; context: PaneContex
     <div className="relative flex min-h-0 min-w-0 flex-1">
       {/* `bg-sidebar` is the terminal's background, which `readTheme` gives xterm too, as bb's own terminal does; the panel's background differs from it in some themes. */}
       {/* The padding leaves out the right side, so that xterm's scrollbar lies at the pane's edge. */}
-      <div ref={host} className="min-h-0 min-w-0 flex-1 overflow-hidden bg-sidebar py-2 pl-2" />
-      {/* bb's scrim over the panes of a split that do not have the focus. */}
       <div
-        aria-hidden
-        className={`pointer-events-none absolute inset-0 z-20 transition-colors ${context.multiple && !focused ? "bg-background/30" : "bg-transparent"}`}
+        ref={host}
+        className="peer min-h-0 min-w-0 flex-1 overflow-hidden bg-sidebar py-2 pl-3"
       />
+      {/* The mark of the pane that has the keyboard, in the terminal's padding; no pane has it while the keyboard is elsewhere, such as in bb's composer. */}
+      {/* The color is the theme's accent made more vivid, since a 2px bar in the accent itself looks dull, but no more than screens can show; it is not `ring`, which is black or gray in bb's default theme. */}
+      {context.multiple && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[2px] bg-[oklch(from_var(--timeline-accent)_l_max(c,min(c*1.7,0.17))_calc(h+10))] opacity-0 transition-opacity duration-[120ms] peer-focus-within:opacity-100"
+        />
+      )}
       {state !== "live" && (
         <StatusBadge>
           {state === "connecting" ? "Connecting…" : state === "offline" ? "Offline" : "Ended"}

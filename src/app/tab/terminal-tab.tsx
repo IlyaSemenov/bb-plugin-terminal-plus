@@ -447,7 +447,6 @@ function TerminalTab({
   const alert =
     error ?? (saveWarning === null ? null : { source: "save" as const, message: saveWarning })
   const context: PaneContext = {
-    focusedTerminalId: layout.focusedTerminalId,
     multiple: layout.root.type === "split",
     paneElements: paneElements.current,
     onFocus: markFocusedPane,
